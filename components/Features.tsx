@@ -58,6 +58,109 @@ const tabs: { id: Cat; label: string }[] = [
   { id: "design", label: "Design" },
 ];
 
+
+const heroPhones = [
+  { img: "/work/pizza.jpg", alt: "Pizza Promo concept reel", label: "Pizza Promo", href: "https://www.instagram.com/reel/DhQZM5yuPe_/" },
+  { img: "/work/sirf-ek-photo.jpg", alt: "Sirf Ek Photo Thi concept reel", label: "Sirf Ek Photo Thi", href: "https://www.instagram.com/reel/Dhao2yMsJee/" },
+  { img: "/work/mascot.jpg", alt: "Pareshani se Pehchan tak brand reel", label: "Brand Reel", href: "https://www.instagram.com/reel/DhdPsKGzGm4/" },
+];
+
+export function HeroPhones() {
+  const [active, setActive] = useState(1);
+  const [dragX, setDragX] = useState(0);
+  const start = useRef<{ x: number; y: number; id: number } | null>(null);
+  const dragged = useRef(false);
+  const n = heroPhones.length;
+  const go = (dir: number) => setActive((a) => (a + dir + n) % n);
+  const offsetOf = (i: number) => ((i - active + 1 + n) % n) - 1;
+
+  const onDown = (e: React.PointerEvent) => {
+    start.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    dragged.current = false;
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if (!start.current || e.pointerId !== start.current.id) return;
+    const dx = e.clientX - start.current.x;
+    if (Math.abs(dx) > 8) dragged.current = true;
+    setDragX(Math.max(-90, Math.min(90, dx * 0.55)));
+  };
+  const onUp = (e: React.PointerEvent) => {
+    if (!start.current || e.pointerId !== start.current.id) return;
+    const dx = e.clientX - start.current.x;
+    start.current = null;
+    setDragX(0);
+    if (dx <= -42) go(1);
+    else if (dx >= 42) go(-1);
+    // keep dragged flag until click fires, then reset
+    setTimeout(() => { dragged.current = false; }, 0);
+  };
+  const onPhoneClick = (i: number) => {
+    if (dragged.current) return;
+    if (i === active) window.open(heroPhones[i].href, "_blank", "noopener,noreferrer");
+    else setActive(i);
+  };
+
+  return (
+    <div
+      className="phones"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Alishh and Co. work previews — swipe to browse"
+      style={{ "--drag": `${dragX}px` } as React.CSSProperties}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onUp}
+      onPointerCancel={onUp}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") go(1);
+        if (e.key === "ArrowLeft") go(-1);
+      }}
+      tabIndex={0}
+    >
+      <div className="phones-glow" aria-hidden="true" />
+      {heroPhones.map((ph, i) => {
+        const off = offsetOf(i);
+        return (
+          <figure
+            key={ph.label}
+            className={`phone${off === 0 ? " is-center" : " is-side"}`}
+            data-pos={off}
+            role="button"
+            tabIndex={-1}
+            aria-label={off === 0 ? `Watch ${ph.label} on Instagram` : `Bring ${ph.label} to front`}
+            onClick={() => onPhoneClick(i)}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={ph.img} alt={ph.alt} draggable={false} />
+            <span className="phone-notch" aria-hidden="true" />
+            <span className="phone-play" aria-hidden="true">▶</span>
+            <figcaption>{ph.label}</figcaption>
+          </figure>
+        );
+      })}
+      <div className="chip chip-1" aria-hidden="true"><span className="ic">✦</span><div><b>AI Video Ads</b><span>Photo se cinematic ad</span></div></div>
+      <div className="chip chip-2" aria-hidden="true"><span className="ic">◆</span><div><b>Graphic Design</b><span>Carousels &amp; brand creatives</span></div></div>
+      <div className="chip chip-3" aria-hidden="true"><span className="ic">⬢</span><div><b>Websites</b><span>Animated, premium UI</span></div></div>
+      <div className="phone-dots" role="tablist" aria-label="Choose preview">
+        {heroPhones.map((ph, i) => (
+          <button
+            key={ph.label}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            aria-label={ph.label}
+            className={i === active ? "pdot on" : "pdot"}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => setActive(i)}
+          />
+        ))}
+      </div>
+      <p className="swipe-hint" aria-hidden="true">← Swipe →</p>
+    </div>
+  );
+}
+
 export function WorkSection() {
   const [cat, setCat] = useState<Cat>("all");
   const [active, setActive] = useState<WorkItem | null>(null);
