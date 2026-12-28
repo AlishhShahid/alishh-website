@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import { WorkSection, BeforeAfter, Pricing, BriefForm, ChatButton } from "@/components/Features";
 
 const IG = "https://www.instagram.com/alishhandco/";
 
@@ -20,39 +21,6 @@ const services = [
     title: "Websites",
     text: "Modern, animated websites designed and built with AI-assisted development — fast, elegant, and made to turn visitors into enquiries.",
     items: ["Business & portfolio websites", "Landing pages", "Animated, premium UI", "Deployed on Vercel"],
-  },
-];
-
-const work = [
-  {
-    img: "/work/sirf-ek-photo.jpg", tag: "Concept Reel", title: "Sirf Ek Photo Thi",
-    text: "One dull product photo transformed into a premium serum ad — concept demo of our photo-to-ad process.",
-    href: "https://www.instagram.com/reel/Dhao2yMsJee/",
-  },
-  {
-    img: "/work/pizza.jpg", tag: "Concept Reel", title: "Pizza Promo",
-    text: "Cinematic AI food promo built from a single dish photo. Practice piece, made to show the format.",
-    href: "https://www.instagram.com/reel/DhQZM5yuPe_/",
-  },
-  {
-    img: "/work/mascot.jpg", tag: "Brand Reel", title: "Pareshani se Pehchan tak",
-    text: "Mascot brand-story reel for Alishh & Co. — character, captions and voice in sync.",
-    href: "https://www.instagram.com/reel/DhdPsKGzGm4/",
-  },
-  {
-    img: "/work/bia.jpg", tag: "AI UGC-Style", title: "BiaBracelets UGC",
-    text: "AI presenter video for a handmade bracelet brand. AI presenter — not a real customer testimonial.",
-    href: null,
-  },
-  {
-    img: "/work/glow-studio.jpg", tag: "Concept Design", title: "Glow Studio Carousel",
-    text: "Five-slide salon carousel for a fictional salon — services, prices and booking CTA, clearly labelled concept.",
-    href: "https://www.instagram.com/p/DhYEiqhidtB/",
-  },
-  {
-    img: "/work/day2.jpg", tag: "Design Series", title: "Achi Ad Ke Pehle 2 Seconds",
-    text: "Educational carousel on ad hooks — product first, one benefit, one action.",
-    href: "https://www.instagram.com/p/DhS1P-KDxeA/",
   },
 ];
 
@@ -107,6 +75,8 @@ export default function Home() {
           <a href="#services">Services</a>
           <a href="#work">Work</a>
           <a href="#process">Process</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#brief">Start a project</a>
           <a href="#about">About</a>
           <a href={IG} target="_blank" rel="noreferrer">DM “START”</a>
         </div>
@@ -119,6 +89,7 @@ export default function Home() {
         <div className="ring-deco ring-2" aria-hidden="true" />
         <div className="hero-inner">
           <div className="hero-copy">
+            <p className="avail"><span className="avail-dot" aria-hidden="true" />Now booking new projects</p>
             <p className="eyebrow">Alishh &amp; Co. — Creative Digital Studio</p>
             <h1><Kinetic text="Business wahi. Pehchan nayi." em="Pehchan" /></h1>
             <p className="sub">
@@ -200,33 +171,16 @@ export default function Home() {
             format your brand would receive.
           </p>
         </Reveal>
-        <div className="work-grid">
-          {work.map((w, i) => {
-            const inner = (
-              <>
-                <div className="thumb">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={w.img} alt={w.title} loading="lazy" />
-                  <span className="tag">{w.tag}</span>
-                </div>
-                <div className="meta">
-                  <h3>{w.title}</h3>
-                  <p>{w.text}</p>
-                  {w.href && <span className="view">Watch on Instagram →</span>}
-                </div>
-              </>
-            );
-            return (
-              <Reveal key={w.title} delay={(i % 3) * 120}>
-                {w.href ? (
-                  <a className="work" href={w.href} target="_blank" rel="noreferrer">{inner}</a>
-                ) : (
-                  <article className="work">{inner}</article>
-                )}
-              </Reveal>
-            );
-          })}
-        </div>
+        <WorkSection />
+      </section>
+
+      <section id="transform">
+        <Reveal>
+          <p className="kicker">The transformation</p>
+          <h2>Static post se <em>scroll-stopping ad</em></h2>
+          <p className="lead">Drag the handle — this is the concept transformation we build from a single product photo.</p>
+        </Reveal>
+        <Reveal delay={120}><BeforeAfter /></Reveal>
       </section>
 
       <section id="process">
@@ -278,6 +232,24 @@ export default function Home() {
         </Reveal>
       </section>
 
+      <section id="pricing">
+        <Reveal>
+          <p className="kicker">Pricing</p>
+          <h2>Clear packages, <em>no surprises</em></h2>
+          <p className="lead">AI video ad packages. Design and website projects are quoted after a short brief.</p>
+        </Reveal>
+        <Pricing />
+      </section>
+
+      <section id="brief">
+        <Reveal>
+          <p className="kicker">Start a project</p>
+          <h2>Tell us about <em>your product</em></h2>
+          <p className="lead">Fill this in 30 seconds — we copy your brief and open our Instagram DM, you just paste and send.</p>
+        </Reveal>
+        <Reveal delay={120}><BriefForm /></Reveal>
+      </section>
+
       <section className="final">
         <Reveal><div className="banner">
           <p className="kicker">Start today</p>
@@ -300,6 +272,7 @@ export default function Home() {
           <a href="https://contra.com/alishba_shahid_k9aj80bo/work" target="_blank" rel="noreferrer">Contra</a>
         </div>
       </footer>
+      <ChatButton />
     </main>
   );
 }
