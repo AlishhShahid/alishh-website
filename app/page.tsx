@@ -245,7 +245,7 @@ export default function Home() {
         <Reveal>
           <p className="kicker">Start a project</p>
           <h2>Tell us about <em>your product</em></h2>
-          <p className="lead">Fill this in 30 seconds — we copy your brief and open our Instagram DM, you just paste and send.</p>
+          <p className="lead">Fill this in 30 seconds — your brief opens ready-made in WhatsApp, you just press send.</p>
         </Reveal>
         <Reveal delay={120}><BriefForm /></Reveal>
       </section>
