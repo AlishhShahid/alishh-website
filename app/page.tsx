@@ -5,19 +5,19 @@ const IG = "https://www.instagram.com/alishhandco/";
 
 const services = [
   {
-    num: "01",
+    num: "01", icon: "▶",
     title: "AI Video Ads",
     text: "Cinematic product commercials and food promos made from your product photos — no shoot, no studio, just scroll-stopping short ads.",
     items: ["AI product video ads", "Restaurant & food promos", "AI UGC-style presenter videos", "Reels, TikTok & ad formats"],
   },
   {
-    num: "02",
+    num: "02", icon: "◆",
     title: "Graphic Design",
     text: "Premium social creatives that make a small brand look established — carousels, covers and campaign visuals in one clear identity.",
     items: ["Social media posts & carousels", "Banners & covers", "Marketing creatives", "Brand identity direction"],
   },
   {
-    num: "03",
+    num: "03", icon: "⬢",
     title: "Websites",
     text: "Modern, animated websites designed and built with AI-assisted development — fast, elegant, and made to turn visitors into enquiries.",
     items: ["Business & portfolio websites", "Landing pages", "Animated, premium UI", "Deployed on Vercel"],
@@ -117,6 +117,12 @@ export default function Home() {
         <div className="orb orb-a" aria-hidden="true" />
         <div className="orb orb-b" aria-hidden="true" />
         <Hero3D />
+        <div className="ring-deco ring-1" aria-hidden="true" />
+        <div className="ring-deco ring-2" aria-hidden="true" />
+        <div className="ring-deco ring-3" aria-hidden="true" />
+        <div className="chip chip-1" aria-hidden="true"><span className="ic">✦</span><div><b>AI Video Ads</b><span>Photo se cinematic ad</span></div></div>
+        <div className="chip chip-2" aria-hidden="true"><span className="ic">◆</span><div><b>Graphic Design</b><span>Carousels &amp; brand creatives</span></div></div>
+        <div className="chip chip-3" aria-hidden="true"><span className="ic">⬢</span><div><b>Websites</b><span>Animated, premium UI</span></div></div>
         <p className="eyebrow">Alishh &amp; Co. — Creative Digital Studio</p>
         <h1><Kinetic text="Business wahi. Pehchan nayi." em="Pehchan" /></h1>
         <p className="sub">
@@ -124,7 +130,7 @@ export default function Home() {
           restaurants and growing brands, made from the photos you already have.
         </p>
         <div className="cta-row">
-          <a className="btn" href={IG} target="_blank" rel="noreferrer">DM “START” on Instagram</a>
+          <a className="btn" href={IG} target="_blank" rel="noreferrer">DM “START” on Instagram ↗</a>
           <a className="btn ghost" href="#work">See the work</a>
         </div>
         <p className="scroll-hint" aria-hidden="true">Scroll ↓</p>
@@ -134,8 +140,8 @@ export default function Home() {
         <div className="marquee-track">
           {[0, 1].map((k) => (
             <span key={k}>
-              AI Video Ads<i>✦</i>Graphic Design<i>✦</i>Websites<i>✦</i>Food Promos<i>✦</i>
-              Social Creatives<i>✦</i>Brand Identity<i>✦</i>
+              AI Video Ads<i>✦</i><b className="alt">Graphic Design</b><i>✦</i>Websites<i>✦</i><b className="alt">Food Promos</b><i>✦</i>
+              Social Creatives<i>✦</i><b className="alt">Brand Identity</b><i>✦</i>
             </span>
           ))}
         </div>
@@ -150,7 +156,7 @@ export default function Home() {
           {services.map((s, i) => (
             <Reveal key={s.num} delay={i * 120}>
               <article className="card">
-                <p className="num">{s.num}</p>
+                <span className="ic" aria-hidden="true">{s.icon}</span><p className="num">{s.num}</p>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
                 <ul>{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
@@ -248,17 +254,16 @@ export default function Home() {
       </section>
 
       <section className="final">
-        <div className="orb orb-a" aria-hidden="true" />
-        <Reveal>
+        <Reveal><div className="banner">
           <p className="kicker">Start today</p>
           <h2>Your product photo is <em>enough</em></h2>
           <p className="lead" style={{ marginInline: "auto" }}>
             Send us one photo and DM “START” — we will show you what it can become.
           </p>
           <div className="cta-row">
-            <a className="btn" href={IG} target="_blank" rel="noreferrer">DM “START” on Instagram</a>
+            <a className="btn" href={IG} target="_blank" rel="noreferrer">DM “START” on Instagram ↗</a>
           </div>
-        </Reveal>
+        </div></Reveal>
       </section>
 
       <footer>
