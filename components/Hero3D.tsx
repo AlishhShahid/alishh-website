@@ -21,10 +21,23 @@ export default function Hero3D() {
     const cream = new THREE.Color(0xf7f2ea);
 
     const knot = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(1.55, 0.42, 180, 28),
-      new THREE.MeshStandardMaterial({ color: gold, metalness: 0.85, roughness: 0.22 })
+      new THREE.TorusKnotGeometry(1.55, 0.42, 220, 36),
+      new THREE.MeshPhysicalMaterial({
+        color: gold, metalness: 1, roughness: 0.08,
+        clearcoat: 1, clearcoatRoughness: 0.12,
+        emissive: new THREE.Color(0x3a2805), emissiveIntensity: 0.55,
+      })
     );
     scene.add(knot);
+
+    const core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.55, 1),
+      new THREE.MeshStandardMaterial({
+        color: cream, metalness: 0.9, roughness: 0.15,
+        emissive: gold, emissiveIntensity: 0.35, flatShading: true,
+      })
+    );
+    scene.add(core);
 
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(2.6, 0.015, 8, 160),
@@ -51,13 +64,16 @@ export default function Hero3D() {
     );
     scene.add(particles);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    const key = new THREE.DirectionalLight(0xfff2d8, 2.2);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+    const key = new THREE.DirectionalLight(0xfff2d8, 3);
     key.position.set(4, 5, 6);
     scene.add(key);
-    const rim = new THREE.PointLight(gold, 30);
+    const rim = new THREE.PointLight(gold, 60);
     rim.position.set(-5, -3, 3);
     scene.add(rim);
+    const glow = new THREE.PointLight(0xffe9b0, 40);
+    glow.position.set(0, 0, 4);
+    scene.add(glow);
 
     let mx = 0, my = 0;
     const onMove = (e: PointerEvent) => {
@@ -83,6 +99,11 @@ export default function Hero3D() {
         knot.rotation.y = t * 0.28 + mx * 0.35;
         knot.rotation.x = Math.sin(t * 0.4) * 0.25 + my * 0.25;
         knot.position.y = Math.sin(t * 0.9) * 0.12;
+        core.rotation.y = -t * 0.6;
+        core.rotation.x = t * 0.35;
+        core.position.y = knot.position.y;
+        const pulse = 1 + Math.sin(t * 2) * 0.06;
+        core.scale.setScalar(pulse);
         ring.rotation.z = t * 0.12;
         particles.rotation.y = t * 0.03;
       }
