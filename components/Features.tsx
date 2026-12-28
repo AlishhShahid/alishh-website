@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Reveal from "@/components/Reveal";
 
 const IG = "https://www.instagram.com/alishhandco/";
+const WA = "https://wa.me/923343876268";
+const WA_CHAT = `${WA}?text=${encodeURIComponent("Assalam o Alaikum! START — mujhe apne business ke liye project discuss karna hai.")}`;
 
 type Cat = "all" | "video" | "design";
 
@@ -274,26 +276,17 @@ export function BriefForm() {
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [k]: e.target.value });
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const brief = [
-      "START — New project brief",
+      "Assalam o Alaikum! START — New project brief",
       `Name: ${form.name || "-"}`,
       `Business: ${form.business || "-"}`,
       `Service: ${form.service}`,
       `Details: ${form.message || "-"}`,
     ].join("\n");
-    let copied = false;
-    try {
-      await navigator.clipboard.writeText(brief);
-      copied = true;
-    } catch { /* clipboard may be blocked; note explains */ }
-    setNote(
-      copied
-        ? "✓ Brief copied! Instagram is opening — paste it in our DM and hit send."
-        : "Instagram is opening — send us “START” with your name, business and what you need."
-    );
-    window.open(IG, "_blank", "noopener,noreferrer");
+    setNote("✓ WhatsApp is opening with your brief ready — just hit send.");
+    window.open(`${WA}?text=${encodeURIComponent(brief)}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -326,16 +319,16 @@ export function BriefForm() {
           placeholder="e.g. Skincare serum, want a 15-second ad from our product photo for Instagram…"
         />
       </label>
-      <button type="submit" className="btn brief-btn">Copy brief &amp; open Instagram DM ↗</button>
+      <button type="submit" className="btn brief-btn">Send brief on WhatsApp ↗</button>
       {note && <p className="brief-note" role="status">{note}</p>}
-      <p className="brief-small">No account needed here — your brief is copied, you paste it in our Instagram DM.</p>
+      <p className="brief-small">Your brief opens ready-made in WhatsApp — just press send.</p>
     </form>
   );
 }
 
 export function ChatButton() {
   return (
-    <a className="chat-fab" href={IG} target="_blank" rel="noreferrer" aria-label="Chat with Alishh and Co. on Instagram">
+    <a className="chat-fab" href={WA_CHAT} target="_blank" rel="noreferrer" aria-label="Chat with Alishh and Co. on WhatsApp">
       <svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">
         <path
           d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"
