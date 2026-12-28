@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import { WorkSection, BeforeAfter, Pricing, BriefForm, ChatButton } from "@/components/Features";
+import { HeroPhones, WorkSection, BeforeAfter, Pricing, BriefForm, ChatButton } from "@/components/Features";
 
 const IG = "https://www.instagram.com/alishhandco/";
 
@@ -102,33 +102,7 @@ export default function Home() {
             </div>
             <p className="scroll-hint" aria-hidden="true">Scroll ↓</p>
           </div>
-          <div className="phones" aria-label="Alishh and Co. work previews">
-            <div className="phones-glow" aria-hidden="true" />
-            <figure className="phone phone-left">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/work/pizza.jpg" alt="Pizza Promo concept reel" />
-              <span className="phone-notch" aria-hidden="true" />
-              <span className="phone-play" aria-hidden="true">▶</span>
-              <figcaption>Pizza Promo</figcaption>
-            </figure>
-            <figure className="phone phone-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/work/sirf-ek-photo.jpg" alt="Sirf Ek Photo Thi concept reel" />
-              <span className="phone-notch" aria-hidden="true" />
-              <span className="phone-play" aria-hidden="true">▶</span>
-              <figcaption>Sirf Ek Photo Thi</figcaption>
-            </figure>
-            <figure className="phone phone-right">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/work/mascot.jpg" alt="Pareshani se Pehchan tak brand reel" />
-              <span className="phone-notch" aria-hidden="true" />
-              <span className="phone-play" aria-hidden="true">▶</span>
-              <figcaption>Brand Reel</figcaption>
-            </figure>
-            <div className="chip chip-1" aria-hidden="true"><span className="ic">✦</span><div><b>AI Video Ads</b><span>Photo se cinematic ad</span></div></div>
-            <div className="chip chip-2" aria-hidden="true"><span className="ic">◆</span><div><b>Graphic Design</b><span>Carousels &amp; brand creatives</span></div></div>
-            <div className="chip chip-3" aria-hidden="true"><span className="ic">⬢</span><div><b>Websites</b><span>Animated, premium UI</span></div></div>
-          </div>
+          <HeroPhones />
         </div>
       </header>
 
