@@ -51,7 +51,7 @@ const work = [
     href: "https://www.instagram.com/p/DhYEiqhidtB/",
   },
   {
-    img: "/work/day2.jpg", tag: "Design Series", title: "Achi Ad Ke Pehle 2 Seconds",
+    img: "/work/day2.png", tag: "Design Series", title: "Achi Ad Ke Pehle 2 Seconds",
     text: "Educational carousel on ad hooks — product first, one benefit, one action.",
     href: "https://www.instagram.com/p/DhS1P-KDxeA/",
   },
@@ -114,6 +114,8 @@ export default function Home() {
       </nav>
 
       <header className="hero" id="top">
+        <div className="orb orb-a" aria-hidden="true" />
+        <div className="orb orb-b" aria-hidden="true" />
         <Hero3D />
         <p className="eyebrow">Alishh &amp; Co. — Creative Digital Studio</p>
         <h1><Kinetic text="Business wahi. Pehchan nayi." em="Pehchan" /></h1>
@@ -125,6 +127,7 @@ export default function Home() {
           <a className="btn" href={IG} target="_blank" rel="noreferrer">DM “START” on Instagram</a>
           <a className="btn ghost" href="#work">See the work</a>
         </div>
+        <p className="scroll-hint" aria-hidden="true">Scroll ↓</p>
       </header>
 
       <div className="marquee" aria-hidden="true">
@@ -245,6 +248,7 @@ export default function Home() {
       </section>
 
       <section className="final">
+        <div className="orb orb-a" aria-hidden="true" />
         <Reveal>
           <p className="kicker">Start today</p>
           <h2>Your product photo is <em>enough</em></h2>
