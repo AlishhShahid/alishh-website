@@ -193,38 +193,84 @@ export function BeforeAfter() {
 
 const plans = [
   {
-    name: "Starter", price: "$30", note: "One scroll-stopping ad to test the waters.",
+    name: "Starter", usd: 30, note: "One scroll-stopping ad to test the waters.",
     items: ["1 AI video ad, up to 15 seconds", "1 aspect ratio (9:16)", "Captions synced to voice", "2 revisions", "3-day delivery"],
     featured: false,
   },
   {
-    name: "Brand", price: "$60", note: "Our most complete single-ad package.",
+    name: "Brand", usd: 60, note: "Our most complete single-ad package.",
     items: ["1 AI video ad, up to 30 seconds", "2 aspect ratios (9:16 + 1:1 or 16:9)", "Captions synced to voice", "3 revisions", "4-day delivery"],
     featured: true,
   },
   {
-    name: "Premium", price: "$120", note: "Two hooks, ready for ad testing.",
+    name: "Premium", usd: 120, note: "Two hooks, ready for ad testing.",
     items: ["2 AI video ads, up to 30 seconds each", "Different hook in each video", "3 aspect ratios per video", "4 revisions total", "5-day delivery"],
     featured: false,
   },
 ];
 
+const PKR_RATE = 280; // approx. Rs per USD
+type Currency = "USD" | "PKR";
+
 export function Pricing() {
+  const [currency, setCurrency] = useState<Currency>("PKR");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("alishh-currency");
+      if (saved === "USD" || saved === "PKR") setCurrency(saved);
+    } catch { /* storage unavailable; default PKR */ }
+  }, []);
+
+  const choose = (c: Currency) => {
+    setCurrency(c);
+    try { window.localStorage.setItem("alishh-currency", c); } catch { /* ignore */ }
+  };
+
+  const format = (usd: number) =>
+    currency === "USD" ? `$${usd}` : `Rs ${(usd * PKR_RATE).toLocaleString("en-PK")}`;
+
   return (
-    <div className="grid3 pricing-grid">
-      {plans.map((p, i) => (
-        <Reveal key={p.name} delay={i * 120}>
-          <article className={p.featured ? "card plan featured" : "card plan"}>
-            {p.featured && <span className="plan-badge">Most popular</span>}
-            <h3>{p.name}</h3>
-            <p className="price">{p.price}<span> / project</span></p>
-            <p>{p.note}</p>
-            <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
-            <a className="btn plan-btn" href={IG} target="_blank" rel="noreferrer">DM “START” ↗</a>
-          </article>
-        </Reveal>
-      ))}
-    </div>
+    <>
+      <div className="currency-row">
+        <div className="currency-toggle" role="group" aria-label="Choose currency">
+          <span className={currency === "PKR" ? "currency-pill right" : "currency-pill"} aria-hidden="true" />
+          {(["USD", "PKR"] as Currency[]).map((c) => (
+            <button
+              key={c}
+              type="button"
+              className={currency === c ? "currency-btn active" : "currency-btn"}
+              aria-pressed={currency === c}
+              onClick={() => choose(c)}
+            >
+              {c === "USD" ? "$ USD" : "Rs PKR"}
+            </button>
+          ))}
+        </div>
+        <p className="currency-note" aria-live="polite">
+          {currency === "PKR"
+            ? "PKR prices are approximate (Rs 280 = $1). Final quote confirmed in DM."
+            : "Prices in USD. Switch to PKR for approximate rupee prices."}
+        </p>
+      </div>
+      <div className="grid3 pricing-grid">
+        {plans.map((p, i) => (
+          <Reveal key={p.name} delay={i * 120}>
+            <article className={p.featured ? "card plan featured" : "card plan"}>
+              {p.featured && <span className="plan-badge">Most popular</span>}
+              <h3>{p.name}</h3>
+              <p className="price">
+                <span key={currency} className="price-value">{format(p.usd)}</span>
+                <span> / project{currency === "PKR" ? " · approx." : ""}</span>
+              </p>
+              <p>{p.note}</p>
+              <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              <a className="btn plan-btn" href={IG} target="_blank" rel="noreferrer">DM “START” ↗</a>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </>
   );
 }
 
