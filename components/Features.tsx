@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 
 const IG = "https://www.instagram.com/alishhandco/";
 
-type Cat = "all" | "video" | "design" | "web";
+type Cat = "all" | "video" | "design";
 
 type WorkItem = {
   img: string;
@@ -48,18 +48,12 @@ const work: WorkItem[] = [
     text: "Educational carousel on ad hooks — product first, one benefit, one action.",
     href: "https://www.instagram.com/p/DhS1P-KDxeA/", cat: "design",
   },
-  {
-    img: "/logo.png", tag: "This Website", title: "Alishh & Co. Website",
-    text: "You are looking at it — animated portfolio website with glass UI, floating phone mockups and gradient motion, built in Next.js and deployed on Vercel.",
-    href: null, cat: "web",
-  },
 ];
 
 const tabs: { id: Cat; label: string }[] = [
   { id: "all", label: "All" },
   { id: "video", label: "Video Ads" },
   { id: "design", label: "Design" },
-  { id: "web", label: "Websites" },
 ];
 
 export function WorkSection() {
