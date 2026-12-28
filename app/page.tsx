@@ -50,7 +50,7 @@ const work = [
     href: "https://www.instagram.com/p/DhYEiqhidtB/",
   },
   {
-    img: "/work/day2.png", tag: "Design Series", title: "Achi Ad Ke Pehle 2 Seconds",
+    img: "/work/day2.jpg", tag: "Design Series", title: "Achi Ad Ke Pehle 2 Seconds",
     text: "Educational carousel on ad hooks — product first, one benefit, one action.",
     href: "https://www.instagram.com/p/DhS1P-KDxeA/",
   },
