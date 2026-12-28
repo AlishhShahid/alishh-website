@@ -193,23 +193,22 @@ export function BeforeAfter() {
 
 const plans = [
   {
-    name: "Starter", usd: 30, note: "One scroll-stopping ad to test the waters.",
+    name: "Starter", usd: 15, pkr: 1500, note: "One scroll-stopping ad to test the waters.",
     items: ["1 AI video ad, up to 15 seconds", "1 aspect ratio (9:16)", "Captions synced to voice", "2 revisions", "3-day delivery"],
     featured: false,
   },
   {
-    name: "Brand", usd: 60, note: "Our most complete single-ad package.",
+    name: "Brand", usd: 30, pkr: 3000, note: "Our most complete single-ad package.",
     items: ["1 AI video ad, up to 30 seconds", "2 aspect ratios (9:16 + 1:1 or 16:9)", "Captions synced to voice", "3 revisions", "4-day delivery"],
     featured: true,
   },
   {
-    name: "Premium", usd: 120, note: "Two hooks, ready for ad testing.",
+    name: "Premium", usd: 60, pkr: 6000, note: "Two hooks, ready for ad testing.",
     items: ["2 AI video ads, up to 30 seconds each", "Different hook in each video", "3 aspect ratios per video", "4 revisions total", "5-day delivery"],
     featured: false,
   },
 ];
 
-const PKR_RATE = 280; // approx. Rs per USD
 type Currency = "USD" | "PKR";
 
 export function Pricing() {
@@ -227,8 +226,8 @@ export function Pricing() {
     try { window.localStorage.setItem("alishh-currency", c); } catch { /* ignore */ }
   };
 
-  const format = (usd: number) =>
-    currency === "USD" ? `$${usd}` : `Rs ${(usd * PKR_RATE).toLocaleString("en-PK")}`;
+  const format = (plan: (typeof plans)[number]) =>
+    currency === "USD" ? `$${plan.usd}` : `Rs ${plan.pkr.toLocaleString("en-PK")}`;
 
   return (
     <>
@@ -249,8 +248,8 @@ export function Pricing() {
         </div>
         <p className="currency-note" aria-live="polite">
           {currency === "PKR"
-            ? "PKR prices are approximate (Rs 280 = $1). Final quote confirmed in DM."
-            : "Prices in USD. Switch to PKR for approximate rupee prices."}
+            ? "Pakistan pricing in PKR. Final quote confirmed in DM."
+            : "International pricing in USD. Switch to PKR for Pakistan pricing."}
         </p>
       </div>
       <div className="grid3 pricing-grid">
@@ -260,8 +259,8 @@ export function Pricing() {
               {p.featured && <span className="plan-badge">Most popular</span>}
               <h3>{p.name}</h3>
               <p className="price">
-                <span key={currency} className="price-value">{format(p.usd)}</span>
-                <span> / project{currency === "PKR" ? " · approx." : ""}</span>
+                <span key={currency} className="price-value">{format(p)}</span>
+                <span> / project</span>
               </p>
               <p>{p.note}</p>
               <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
